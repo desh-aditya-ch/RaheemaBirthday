@@ -1,0 +1,424 @@
+/* ===== RESPONSIVE MOBILE CSS - SAME DESIGN, JUST SCALED ===== */
+/* This keeps the exact same desktop design but makes it work perfectly on mobile */
+
+/* ===== MOBILE OPTIMIZATIONS (SAME VISUAL DESIGN) ===== */
+
+/* Mobile Touch Enhancements */
+@media only screen and (max-width: 768px) {
+
+    /* ===== IMPROVE TOUCH TARGETS ===== */
+    .btn-primary {
+        min-height: 44px;
+        padding: 12px 20px;
+        -webkit-tap-highlight-color: rgba(0,0,0,0);
+        touch-action: manipulation;
+    }
+
+    .btn-primary:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+    }
+
+    /* ===== BALLOON SCALING FOR MOBILE ===== */
+    .balloons {
+        width: 70px;
+        height: 128px;
+        background-size: 70px 128px;
+    }
+
+    .balloons h2 {
+        font-size: 35px;
+        padding-top: 18px;
+    }
+
+    /* ===== BULB SCALING ===== */
+    .bulb-holder {
+        height: 60px;
+        padding: 5px;
+    }
+
+    .bulb {
+        width: 40px;
+        height: 40px;
+        background-size: 40px 40px;
+    }
+
+    /* ===== BANNER RESPONSIVENESS ===== */
+    .bannar {
+        max-width: 95% !important;
+        height: auto !important;
+        /* IMPORTANT: Preserve the initial hidden position from desktop CSS */
+        -webkit-transform: translate(0px,-500px) !important;
+        -moz-transform: translate(0px,-500px) !important;
+        -o-transform: translate(0px,-500px) !important;
+        -ms-transform: translate(0px,-500px) !important;
+        transform: translate(0px,-500px) !important;
+        /* Ensure banner stays hidden until triggered */
+        visibility: visible !important;
+        opacity: 1 !important;
+        overflow: hidden !important;
+    }
+
+    /* Ensure banner animation works correctly on mobile */
+    .bannar.bannar-come {
+        -webkit-transform: translate(0px,0px) !important;
+        -moz-transform: translate(0px,0px) !important;
+        -o-transform: translate(0px,0px) !important;
+        -ms-transform: translate(0px,0px) !important;
+        transform: translate(0px,0px) !important;
+    }
+
+    /* Smaller banner for small screens */
+    @media only screen and (max-width: 480px) {
+        .bannar {
+            max-width: 90% !important;
+            -webkit-transform: translate(0px,-400px) !important;
+            -moz-transform: translate(0px,-400px) !important;
+            -o-transform: translate(0px,-400px) !important;
+            -ms-transform: translate(0px,-400px) !important;
+            transform: translate(0px,-400px) !important;
+        }
+    }
+
+    /* ===== MESSAGE ADJUSTMENTS ===== */
+    .message p {
+        font-size: 45px;
+        line-height: 1.2;
+    }
+
+    /* ===== ALBUM PHOTOS RESPONSIVE POSITIONING ===== */
+    .album-photo {
+        width: 90px;
+        height: 90px;
+        position: absolute;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .album-photo:hover {
+        transform: scale(1.05) !important;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Mobile-responsive album photo positioning */
+    .album-left-1 {
+        top: 80px !important;
+        left: 15px !important;
+        transform: rotate(-3deg) !important;
+    }
+
+    .album-left-2 {
+        top: 200px !important;
+        left: 20px !important;
+        transform: rotate(2deg) !important;
+    }
+
+    .album-right-1 {
+        top: 80px !important;
+        right: 15px !important;
+        transform: rotate(3deg) !important;
+    }
+
+    .album-right-2 {
+        top: 200px !important;
+        right: 20px !important;
+        transform: rotate(-2deg) !important;
+    }
+
+    /* ===== CAKE MOBILE POSITIONING ===== */
+    .cake {
+        position: fixed !important;
+        bottom: 80px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 220px !important;
+        height: 220px !important;
+        z-index: 1000;
+        margin: 0 auto !important;
+    }
+
+    .cake-cover {
+        position: fixed !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: flex-end !important;
+        height: auto !important;
+        padding-bottom: 20px !important;
+    }
+
+    /* ===== LIGHTBOX MOBILE OPTIMIZATION ===== */
+    .lightbox img {
+        max-width: 95%;
+        max-height: 85vh;
+        object-fit: contain;
+    }
+
+    /* ===== MOBILE GESTURE IMPROVEMENTS ===== */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button, .btn-primary, .album-photo, .balloons {
+        -webkit-tap-highlight-color: rgba(0,0,0,0);
+        cursor: pointer;
+    }
+
+    /* ===== OPTIMIZE ANIMATIONS FOR MOBILE ===== */
+    .balloons, .cake, .bulb {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+
+    /* ===== PROFILE IMAGE IN CAKE ===== */
+    .cake .profile-img {
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+}
+
+/* ===== SMALL MOBILE PHONES (320px - 480px) ===== */
+@media only screen and (max-width: 480px) {
+
+    /* Scale balloons smaller for tiny screens */
+    .balloons {
+        width: 60px;
+        height: 110px;
+        background-size: 60px 110px;
+    }
+
+    .balloons h2 {
+        font-size: 28px;
+        padding-top: 15px;
+    }
+
+    /* Scale bulbs smaller */
+    .bulb {
+        width: 35px;
+        height: 35px;
+        background-size: 35px 35px;
+    }
+
+    .bulb-holder {
+        height: 50px;
+    }
+
+    /* Smaller message text */
+    .message p {
+        font-size: 32px;
+        margin: 8px 0;
+    }
+
+    /* Smaller album photos for small screens */
+    .album-photo {
+        width: 75px !important;
+        height: 75px !important;
+    }
+
+    /* Adjust positioning for small screens */
+    .album-left-1 {
+        top: 60px !important;
+        left: 10px !important;
+    }
+
+    .album-left-2 {
+        top: 160px !important;
+        left: 12px !important;
+    }
+
+    .album-right-1 {
+        top: 60px !important;
+        right: 10px !important;
+    }
+
+    .album-right-2 {
+        top: 160px !important;
+        right: 12px !important;
+    }
+
+    /* Smaller cake for small screens */
+    .cake {
+        width: 180px !important;
+        height: 180px !important;
+        bottom: 60px !important;
+        position: fixed !important;
+    }
+
+    .cake .profile-img {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    /* Smaller buttons */
+    .btn-primary {
+        padding: 10px 16px;
+        font-size: 14px;
+        min-height: 40px;
+    }
+}
+
+/* ===== LANDSCAPE MODE ADJUSTMENTS ===== */
+@media only screen and (max-height: 500px) and (orientation: landscape) {
+
+    .balloons h2 {
+        font-size: 24px;
+        padding-top: 12px;
+    }
+
+    .message p {
+        font-size: 28px;
+        margin: 5px 0;
+    }
+
+    .album-photo {
+        width: 65px !important;
+        height: 65px !important;
+    }
+
+    /* Landscape-specific album photo positioning */
+    .album-left-1 {
+        top: 50px !important;
+        left: 8px !important;
+    }
+
+    .album-left-2 {
+        top: 130px !important;
+        left: 10px !important;
+    }
+
+    .album-right-1 {
+        top: 50px !important;
+        right: 8px !important;
+    }
+
+    .album-right-2 {
+        top: 130px !important;
+        right: 10px !important;
+    }
+
+    /* Landscape cake positioning */
+    .cake {
+        width: 160px !important;
+        height: 160px !important;
+        bottom: 40px !important;
+        position: fixed !important;
+    }
+
+    .cake .profile-img {
+        width: 50px !important;
+        height: 50px !important;
+    }
+}
+
+/* ===== TABLET ADJUSTMENTS (481px - 768px) ===== */
+@media only screen and (min-width: 481px) and (max-width: 768px) {
+
+    .balloons {
+        width: 80px;
+        height: 146px;
+        background-size: 80px 146px;
+    }
+
+    .balloons h2 {
+        font-size: 40px;
+        padding-top: 22px;
+    }
+
+    .bulb {
+        width: 45px;
+        height: 45px;
+        background-size: 45px 45px;
+    }
+
+    .message p {
+        font-size: 50px;
+    }
+
+    .album-photo {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    /* Tablet-specific album photo positioning */
+    .album-left-1 {
+        top: 70px !important;
+        left: 25px !important;
+        transform: rotate(-4deg) !important;
+    }
+
+    .album-left-2 {
+        top: 190px !important;
+        left: 30px !important;
+        transform: rotate(3deg) !important;
+    }
+
+    .album-right-1 {
+        top: 70px !important;
+        right: 25px !important;
+        transform: rotate(4deg) !important;
+    }
+
+    .album-right-2 {
+        top: 190px !important;
+        right: 30px !important;
+        transform: rotate(-3deg) !important;
+    }
+
+    /* Tablet cake sizing */
+    .cake {
+        width: 240px !important;
+        height: 240px !important;
+        bottom: 70px !important;
+        position: fixed !important;
+    }
+
+    .cake .profile-img {
+        width: 80px !important;
+        height: 80px !important;
+    }
+}
+
+/* ===== PREVENT ZOOM AND IMPROVE TOUCH ===== */
+@media only screen and (max-width: 768px) {
+
+    /* Prevent double-tap zoom */
+    * {
+        touch-action: manipulation;
+    }
+
+    /* Better button feedback */
+    .btn-primary:active,
+    .balloons:active,
+    .album-photo:active {
+        opacity: 0.8;
+        transform: scale(0.95);
+    }
+
+    /* Smooth transitions */
+    .btn-primary,
+    .balloons,
+    .album-photo {
+        transition: all 0.2s ease;
+    }
+}
+
+/* ===== HIGH DPI DISPLAYS ===== */
+@media only screen and (-webkit-min-device-pixel-ratio: 2),
+       only screen and (min-device-pixel-ratio: 2),
+       only screen and (min-resolution: 192dpi) {
+
+    .balloons,
+    .bulb,
+    .album-photo {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}

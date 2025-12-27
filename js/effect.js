@@ -4,16 +4,40 @@ $(window).load(function(){
 });
 $('document').ready(function(){
 		var vw;
+
+		// Responsive balloon positioning - same layout, scales with screen size
+		function positionBalloons() {
+			vw = $(window).width()/2;
+			var screenWidth = $(window).width();
+
+			// Scale spacing based on screen size, but keep same relative positions
+			var baseSpacing = 100;
+			var spacing = screenWidth < 480 ? baseSpacing * 0.7 :
+			             screenWidth < 768 ? baseSpacing * 0.8 :
+			             baseSpacing;
+
+			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
+
+			// Same desktop positioning logic, just scaled for mobile
+			$('#b11').animate({top:240, left: vw-(3.5*spacing)},500);
+			$('#b22').animate({top:240, left: vw-(2.5*spacing)},500);
+			$('#b33').animate({top:240, left: vw-(1.5*spacing)},500);
+			$('#b44').animate({top:240, left: vw-(0.5*spacing)},500);
+			$('#b55').animate({top:240, left: vw+(0.5*spacing)},500);
+			$('#b66').animate({top:240, left: vw+(1.5*spacing)},500);
+			$('#b77').animate({top:240, left: vw+(2.5*spacing)},500);
+			$('#b88').animate({top:240, left: vw+(3.5*spacing)},500);
+		}
+
 		$(window).resize(function(){
-			 vw = $(window).width()/2;
-			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
-			$('#b11').animate({top:240, left: vw-350},500);
-			$('#b22').animate({top:240, left: vw-250},500);
-			$('#b33').animate({top:240, left: vw-150},500);
-			$('#b44').animate({top:240, left: vw-50},500);
-			$('#b55').animate({top:240, left: vw+50},500);
-			$('#b66').animate({top:240, left: vw+150},500);
-			$('#b77').animate({top:240, left: vw+250},500);
+			positionBalloons();
+		});
+
+		// Handle orientation change for mobile devices
+		$(window).on('orientationchange', function() {
+			setTimeout(function() {
+				positionBalloons();
+			}, 500);
 		});
 
 	$('#turn_on').click(function(){
@@ -111,15 +135,15 @@ $('document').ready(function(){
 	function loopEight() {
 		var randleft = 1000*Math.random();
 		var randtop = 500*Math.random();
-		$('#b7').animate({left:randleft,bottom:randtop},10000,function(){
-			loopSeven();
+		$('#b8').animate({left:randleft,bottom:randtop},10000,function(){
+			loopEight();
 		});
 	}
 
 	$('#balloons_flying').click(function(){
 		$('.balloon-border').animate({top:-500},8000);
-		$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
-		$('#b2,#b3,#b6',).addClass('balloons-rotate-behaviour-two');
+		$('#b1,#b4,#b5,#b7,#b8').addClass('balloons-rotate-behaviour-one');
+		$('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
 		// $('#b3').addClass('balloons-rotate-behaviour-two');
 		// $('#b4').addClass('balloons-rotate-behaviour-one');
 		// $('#b5').addClass('balloons-rotate-behaviour-one');
@@ -132,7 +156,7 @@ $('document').ready(function(){
 		loopFive();
 		loopSix();
 		loopSeven();
-		// loopEight();
+		loopEight();
 
 		$(this).fadeOut('slow').delay(5000).promise().done(function(){
 			$('#cake_fadein').fadeIn('slow');
@@ -141,6 +165,20 @@ $('document').ready(function(){
 
 	$('#cake_fadein').click(function(){
 		$('.cake').fadeIn('slow');
+
+		// Apply mobile positioning if on mobile device
+		if ($(window).width() <= 768) {
+			setTimeout(function() {
+				$('.cake').css({
+					'position': 'fixed',
+					'bottom': '80px',
+					'left': '50%',
+					'transform': 'translateX(-50%)',
+					'margin': '0 auto'
+				});
+			}, 100);
+		}
+
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
 			$('#light_candle').fadeIn('slow');
 		});
@@ -155,9 +193,7 @@ $('document').ready(function(){
 
 		
 	$('#wish_message').click(function(){
-		 vw = $(window).width()/2;
-
-		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
 		$('#b1').attr('id','b11');
 		$('#b2').attr('id','b22')
 		$('#b3').attr('id','b33')
@@ -165,13 +201,11 @@ $('document').ready(function(){
 		$('#b5').attr('id','b55')
 		$('#b6').attr('id','b66')
 		$('#b7').attr('id','b77')
-		$('#b11').animate({top:240, left: vw-350},500);
-		$('#b22').animate({top:240, left: vw-250},500);
-		$('#b33').animate({top:240, left: vw-150},500);
-		$('#b44').animate({top:240, left: vw-50},500);
-		$('#b55').animate({top:240, left: vw+50},500);
-		$('#b66').animate({top:240, left: vw+150},500);
-		$('#b77').animate({top:240, left: vw+250},500);
+		$('#b8').attr('id','b88')
+
+		// Use responsive positioning (same design, scales for mobile)
+		positionBalloons();
+
 		$('.balloons').css('opacity','0.9');
 		$('.balloons h2').fadeIn(3000);
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
@@ -221,7 +255,77 @@ $('#lightbox').click(function(e) {
     $('#lightbox').fadeOut('fast');
 });
 
+// ===== MOBILE TOUCH ENHANCEMENTS (NON-INTRUSIVE) =====
+
+// Add haptic feedback for supported devices
+function hapticFeedback() {
+    if (navigator.vibrate) {
+        navigator.vibrate(30);
+    }
+}
+
+// Simple touch feedback for buttons and interactive elements
+$('.btn-primary, .balloons, .album-photo').on('click', function() {
+    hapticFeedback();
+});
+
+// Optimize animations for mobile devices
+if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+    // Improve performance on mobile (EXCLUDING .bannar to preserve initial hidden position)
+    $('.balloons, .cake, .bulb').css({
+        '-webkit-transform': 'translateZ(0)',
+        'transform': 'translateZ(0)',
+        '-webkit-backface-visibility': 'hidden',
+        'backface-visibility': 'hidden'
+    });
+
+    // Ensure banner is properly hidden initially on mobile
+    $('.bannar').css({
+        '-webkit-transform': 'translate(0px,-500px)',
+        '-moz-transform': 'translate(0px,-500px)',
+        '-o-transform': 'translate(0px,-500px)',
+        '-ms-transform': 'translate(0px,-500px)',
+        'transform': 'translate(0px,-500px)'
+    }).removeClass('bannar-come');
+
+    // Apply mobile performance optimization to banner ONLY when it's visible
+    $(document).on('click', '#bannar_coming', function() {
+        setTimeout(function() {
+            $('.bannar').css({
+                '-webkit-backface-visibility': 'hidden',
+                'backface-visibility': 'hidden'
+            });
+        }, 100);
+    });
+}
+
+// Handle orientation changes smoothly
+$(window).on('orientationchange', function() {
+    setTimeout(function() {
+        // Recalculate balloon positions after orientation change
+        if (typeof positionBalloons === 'function') {
+            positionBalloons();
+        }
+
+        // Ensure cake is positioned correctly on mobile after orientation change
+        if ($(window).width() <= 768) {
+            $('.cake').css({
+                'position': 'fixed',
+                'bottom': '80px',
+                'left': '50%',
+                'transform': 'translateX(-50%)',
+                'margin': '0 auto'
+            });
+        }
+    }, 300);
+});
 
 
+// Optimize audio for iOS devices
+$('audio').on('canplay', function() {
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        this.load();
+    }
+});
 
 //alert('hello');

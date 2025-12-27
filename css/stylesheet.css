@@ -1167,7 +1167,7 @@ audio {
 	background-image: url('../assets/images/balloons/b7.png');
 }
 #b8,#b88{
-	background-image: url('../assets/images/balloons/b8.png');
+	background-image: url('../assets/images/balloons/b1.png');
 }
 .balloons-rotate-behaviour-one {
 	-webkit-animation: balloons_rotate_one linear 10s infinite;
